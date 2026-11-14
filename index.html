@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market Research Platform</title>
+<meta name="description" content="A browser-only tool that regroups a survey export into research objectives, compares segments, writes the report and clusters respondents. A Programming 2 course project with invented data.">
+<link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#f1">Skip to the tour</a>
+
+<nav class="rail" aria-label="Tour">
+  <ol>
+    <li><a href="#f0" data-stop="f0"><span class="n">0</span><span class="t">The export</span></a></li>
+    <li><a href="#f1" data-stop="f1"><span class="n">1</span><span class="t">Dashboard</span></a></li>
+    <li><a href="#f2" data-stop="f2"><span class="n">2</span><span class="t">View builder</span></a></li>
+    <li><a href="#f3" data-stop="f3"><span class="n">3</span><span class="t">Standard report</span></a></li>
+    <li><a href="#f4" data-stop="f4"><span class="n">4</span><span class="t">Segmentation</span></a></li>
+    <li><a href="#f5" data-stop="f5"><span class="n">&rarr;</span><span class="t">Future improvements</span></a></li>
+  </ol>
+</nav>
+
+<main>
+  <section class="frame frame-export" id="f0" aria-labelledby="h0">
+    <div class="export" aria-hidden="true">
+      <div class="export-head">total_sample_unfiltered &middot; question, answer, %, base &middot; in the order the questions were asked</div>
+      <div class="row"><span class="q">F1. Age group</span><span class="a">18-24</span><span class="v">18.8</span><span class="b">800</span></div>
+      <div class="row"><span class="q">F1. Age group</span><span class="a">25-34</span><span class="v">22.3</span><span class="b">800</span></div>
+      <div class="row"><span class="q">F1. Age group</span><span class="a">35-44</span><span class="v">6.1</span><span class="b">800</span></div>
+      <div class="row"><span class="q">F1. Age group</span><span class="a">45-54</span><span class="v">34.3</span><span class="b">800</span></div>
+      <div class="row"><span class="q">F1. Age group</span><span class="a">55 or older</span><span class="v">18.5</span><span class="b">800</span></div>
+      <div class="row"><span class="q">F2</span><span class="a">Santiago</span><span class="v">57.7</span><span class="b">800</span></div>
+      <div class="row"><span class="q">F2</span><span class="a">Santo Domingo</span><span class="v">6.1</span><span class="b">800</span></div>
+      <div class="row"><span class="q">F2</span><span class="a">La Vega</span><span class="v">15.5</span><span class="b">800</span></div>
+      <div class="row"><span class="q">F2</span><span class="a">Punta Cana</span><span class="v">20.7</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P1. Which of these have you used in the last 7 days?</span><span class="a">Streaming video</span><span class="v">50.6</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P1. Which of these have you used in the last 7 days?</span><span class="a">Broadcast television</span><span class="v">19.1</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P1. Which of these have you used in the last 7 days?</span><span class="a">Cable television</span><span class="v">55.2</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P1. Which of these have you used in the last 7 days?</span><span class="a">Radio</span><span class="v">23.3</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P1. Which of these have you used in the last 7 days?</span><span class="a">Podcasts</span><span class="v">26.6</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P1. Which of these have you used in the last 7 days?</span><span class="a">Social video</span><span class="v">59.0</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P1. Which of these have you used in the last 7 days?</span><span class="a">None of these</span><span class="v">45.4</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P2. Hours of television on an average day</span><span class="a">0</span><span class="v">2.9</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P2. Hours of television on an average day</span><span class="a">1</span><span class="v">29.7</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P2. Hours of television on an average day</span><span class="a">2</span><span class="v">7.8</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P2. Hours of television on an average day</span><span class="a">3</span><span class="v">1.4</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P2. Hours of television on an average day</span><span class="a">4</span><span class="v">17.3</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P2. Hours of television on an average day</span><span class="a">5</span><span class="v">37.2</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P2. Hours of television on an average day</span><span class="a">6</span><span class="v">3.7</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P4. Where do you usually listen to audio?</span><span class="a">At home</span><span class="v">25.9</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P4. Where do you usually listen to audio?</span><span class="a">Commuting</span><span class="v">5.1</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P4. Where do you usually listen to audio?</span><span class="a">At work</span><span class="v">10.8</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P4. Where do you usually listen to audio?</span><span class="a">While exercising</span><span class="v">35.1</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P4. Where do you usually listen to audio?</span><span class="a">I do not listen to audio</span><span class="v">23.1</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P7. Which source do you trust most for news?</span><span class="a">Newspapers</span><span class="v">8.8</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P7. Which source do you trust most for news?</span><span class="a">Television news</span><span class="v">31.6</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P7. Which source do you trust most for news?</span><span class="a">Radio news</span><span class="v">13.2</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P7. Which source do you trust most for news?</span><span class="a">Social media</span><span class="v">7.5</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P7. Which source do you trust most for news?</span><span class="a">Friends and family</span><span class="v">13.0</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P7. Which source do you trust most for news?</span><span class="a">Search engines</span><span class="v">25.9</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P8. Why did you cancel a subscription?</span><span class="a">Too expensive</span><span class="v">33.9</span><span class="b">24</span></div>
+      <div class="row"><span class="q">P8. Why did you cancel a subscription?</span><span class="a">Not enough new content</span><span class="v">5.0</span><span class="b">24</span></div>
+      <div class="row"><span class="q">P8. Why did you cancel a subscription?</span><span class="a">Too many adverts</span><span class="v">9.2</span><span class="b">24</span></div>
+      <div class="row"><span class="q">P8. Why did you cancel a subscription?</span><span class="a">Switched to another service</span><span class="v">59.9</span><span class="b">24</span></div>
+      <div class="row"><span class="q">P8. Why did you cancel a subscription?</span><span class="a">A shared account ended</span><span class="v">17.9</span><span class="b">24</span></div>
+      <div class="row"><span class="q">P3. Films</span><span class="a">Streaming</span><span class="v">28.5</span><span class="b">612</span></div>
+      <div class="row"><span class="q">P3. Films</span><span class="a">Broadcast television</span><span class="v">62.0</span><span class="b">612</span></div>
+      <div class="row"><span class="q">P3. Films</span><span class="a">Social video</span><span class="v">7.5</span><span class="b">612</span></div>
+      <div class="row"><span class="q">P3. Films</span><span class="a">I do not watch this</span><span class="v">2.0</span><span class="b">612</span></div>
+      <div class="row"><span class="q">P3. Sports</span><span class="a">Streaming</span><span class="v">13.3</span><span class="b">612</span></div>
+      <div class="row"><span class="q">P3. Sports</span><span class="a">Broadcast television</span><span class="v">29.7</span><span class="b">612</span></div>
+      <div class="row"><span class="q">P3. Sports</span><span class="a">Social video</span><span class="v">24.9</span><span class="b">612</span></div>
+      <div class="row"><span class="q">P3. Sports</span><span class="a">I do not watch this</span><span class="v">32.1</span><span class="b">612</span></div>
+      <div class="row"><span class="q">P3. News</span><span class="a">Streaming</span><span class="v">4.8</span><span class="b">612</span></div>
+      <div class="row"><span class="q">P3. News</span><span class="a">Broadcast television</span><span class="v">14.3</span><span class="b">612</span></div>
+      <div class="row"><span class="q">P3. News</span><span class="a">Social video</span><span class="v">35.3</span><span class="b">612</span></div>
+      <div class="row"><span class="q">P3. News</span><span class="a">I do not watch this</span><span class="v">45.6</span><span class="b">612</span></div>
+      <div class="row"><span class="q">P3. Music</span><span class="a">Streaming</span><span class="v">39.3</span><span class="b">612</span></div>
+      <div class="row"><span class="q">P3. Music</span><span class="a">Broadcast television</span><span class="v">15.6</span><span class="b">612</span></div>
+      <div class="row"><span class="q">P3. Music</span><span class="a">Social video</span><span class="v">34.1</span><span class="b">612</span></div>
+      <div class="row"><span class="q">P3. Music</span><span class="a">I do not watch this</span><span class="v">11.0</span><span class="b">612</span></div>
+      <div class="row"><span class="q">P5. Smartphone</span><span class="a">Yes</span><span class="v">92.5</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P5. Smartphone</span><span class="a">No</span><span class="v">7.5</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P5. Smart speaker</span><span class="a">Yes</span><span class="v">6.7</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P5. Smart speaker</span><span class="a">No</span><span class="v">93.3</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P5. Car radio</span><span class="a">Yes</span><span class="v">23.3</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P5. Car radio</span><span class="a">No</span><span class="v">76.7</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P5. Laptop</span><span class="a">Yes</span><span class="v">79.8</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P5. Laptop</span><span class="a">No</span><span class="v">20.2</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P5. Headphones</span><span class="a">Yes</span><span class="v">40.5</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P5. Headphones</span><span class="a">No</span><span class="v">59.5</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P6. Streaming video</span><span class="a">1 Not interested at all</span><span class="v">40.2</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P6. Streaming video</span><span class="a">2</span><span class="v">17.0</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P6. Streaming video</span><span class="a">3</span><span class="v">8.2</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P6. Streaming video</span><span class="a">4</span><span class="v">26.5</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P6. Streaming video</span><span class="a">5 Very interested</span><span class="v">8.1</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P6. Broadcast television</span><span class="a">1 Not interested at all</span><span class="v">25.1</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P6. Broadcast television</span><span class="a">2</span><span class="v">6.8</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P6. Broadcast television</span><span class="a">3</span><span class="v">29.0</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P6. Broadcast television</span><span class="a">4</span><span class="v">9.3</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P6. Broadcast television</span><span class="a">5 Very interested</span><span class="v">29.8</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P6. Radio</span><span class="a">1 Not interested at all</span><span class="v">30.6</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P6. Radio</span><span class="a">2</span><span class="v">11.7</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P6. Radio</span><span class="a">3</span><span class="v">7.1</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P6. Radio</span><span class="a">4</span><span class="v">16.2</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P6. Radio</span><span class="a">5 Very interested</span><span class="v">34.4</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P6. Podcasts</span><span class="a">1 Not interested at all</span><span class="v">26.0</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P6. Podcasts</span><span class="a">2</span><span class="v">3.2</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P6. Podcasts</span><span class="a">3</span><span class="v">12.5</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P6. Podcasts</span><span class="a">4</span><span class="v">12.1</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P6. Podcasts</span><span class="a">5 Very interested</span><span class="v">46.2</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P6. Social media</span><span class="a">1 Not interested at all</span><span class="v">6.8</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P6. Social media</span><span class="a">2</span><span class="v">28.3</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P6. Social media</span><span class="a">3</span><span class="v">20.9</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P6. Social media</span><span class="a">4</span><span class="v">36.6</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P6. Social media</span><span class="a">5 Very interested</span><span class="v">7.4</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P6. Out of home</span><span class="a">1 Not interested at all</span><span class="v">25.8</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P6. Out of home</span><span class="a">2</span><span class="v">22.5</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P6. Out of home</span><span class="a">3</span><span class="v">26.4</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P6. Out of home</span><span class="a">4</span><span class="v">21.2</span><span class="b">800</span></div>
+      <div class="row"><span class="q">P6. Out of home</span><span class="a">5 Very interested</span><span class="v">4.1</span><span class="b">800</span></div>
+    </div>
+    <div class="caption caption-hero">
+      <p class="name">Market Research Platform</p>
+      <h1 id="h0">Read a survey by what you want to know, not by the order the questions were asked.</h1>
+      <p class="sub">A media-habits study arrives as one flat export: 800 interviews, 22 variables across 10 questions, in questionnaire order, like the one behind this text. This browser-only tool regroups it into research objectives, compares segments against the total, writes the report, and clusters respondents with K&#8209;prototypes. No backend, no build step, no AI writing the results.</p>
+      <a class="go" href="#f1">See how it works <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5"/></svg></a>
+    </div>
+  </section>
+
+  <section class="frame frame-shot" id="f1" aria-labelledby="h1">
+    <figure>
+      <img src="img/1-dashboard.webp" width="1920" height="1200" loading="lazy" decoding="async"
+           alt="The dashboard on Objective 2, Television &amp; Streaming: tabs for the four objectives, and only this objective's questions below, P1 with Social video at 59.0% and P2 hours of television.">
+    </figure>
+    <div class="caption">
+      <p class="step">1 &middot; Dashboard</p>
+      <h2 id="h1">The study, regrouped into four research objectives.</h2>
+      <p>From Audience Profile to Advertising &amp; Trust. Click Television &amp; Streaming and only its questions stay on screen.</p>
+      <p class="figure"><strong>4</strong> objectives, 22 variables, n = 800</p>
+    </div>
+  </section>
+
+  <section class="frame frame-shot" id="f2" aria-labelledby="h2">
+    <figure>
+      <img src="img/2-builder.webp" width="1920" height="1200" loading="lazy" decoding="async"
+           alt="View builder: P1 on the canvas with Total and the Santiago 18-34 segment as paired bars; the index table shows Social video 59.0% for Total, 41.0% for Santiago 18-34, index 69.">
+    </figure>
+    <div class="caption">
+      <p class="step">2 &middot; View builder</p>
+      <h2 id="h2">Put a question on the canvas, load a segment.</h2>
+      <p>P1, &ldquo;Which of these have you used in the last 7 days?&rdquo;, with the Santiago 18&ndash;34 export loaded. Podcasts reach an index of 256. Each written reading names its base.</p>
+      <p class="figure"><strong>69</strong> Social video index: 41.0% for Santiago 18&ndash;34 against 59.0% for Total</p>
+    </div>
+  </section>
+
+  <section class="frame frame-shot" id="f3" aria-labelledby="h3">
+    <figure>
+      <img src="img/3-report.webp" width="1920" height="1200" loading="lazy" decoding="async"
+           alt="Standard report preview, section 2 Television &amp; Streaming: an analysis block written from the numbers, beginning 'the leading answer is Social video at 59.0%', above the P1 and P2 charts.">
+    </figure>
+    <div class="caption">
+      <p class="step">3 &middot; Standard report</p>
+      <h2 id="h3">Tick the objectives. Every chart gets its sentence.</h2>
+      <p>Each sentence is written from the chart&rsquo;s own numbers by a template, not by a model. On the Total export:</p>
+      <p class="figure figure-quote">&ldquo;the leading answer is Social video at <strong>59.0%</strong>&rdquo;</p>
+    </div>
+  </section>
+
+  <section class="frame frame-shot" id="f4" aria-labelledby="h4">
+    <figure>
+      <img src="img/4-segmentation.webp" width="1920" height="1200" loading="lazy" decoding="async"
+           alt="Segmentation: the card for Cluster 3, Broadcast television, heavy TV, cold on Social media ads, n = 33; Broadcast television: Yes is 88% in the cluster against 37% in the sample.">
+    </figure>
+    <div class="caption">
+      <p class="step">4 &middot; Segmentation</p>
+      <h2 id="h4">Keep the nine default variables, k = 3, press Run.</h2>
+      <p>This screen alone reads a separate, invented sample of 100 respondents, because the 800-interview export has no respondent records. K&#8209;prototypes splits them into three clusters and names each from its own numbers. One comes back as &ldquo;Broadcast television &middot; heavy TV &middot; cold on Social media ads&rdquo;: 33 people.</p>
+      <p class="figure"><strong>88%</strong> watched broadcast television last week, against 37% of the sample</p>
+    </div>
+  </section>
+
+  <section class="frame frame-close" id="f5" aria-labelledby="h5">
+    <div class="close">
+      <h2 id="h5">Future improvements</h2>
+      <div class="close-try">
+        <p><strong>Live app: coming soon.</strong> The link goes here when it is published. Until then, the four frames above show each screen as it runs, with the figures it produces.</p>
+        <p>Questions? <a href="https://github.com/Luisjimenezjs/market-research-platform-site/issues">Open an issue on this page&rsquo;s repository</a>.</p>
+      </div>
+
+      <div class="close-cols">
+        <div>
+          <h3>Who it is for</h3>
+          <ul>
+            <li>Market researchers and analysts who receive top-line exports and need them organised by objective before they can say anything.</li>
+            <li>Anyone checking the work: every figure traces back to the data, and the tests run the same files the browser runs.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Why you can trust what it shows</h3>
+          <ul>
+            <li>The data is invented for the course. No one was surveyed, and every screen that could be mistaken for real data says so.</li>
+            <li>It never computes a cross-tab from a top-line export, which has no respondent records. Segments are compared by loading one export per segment; clustering runs only on the separate invented sample of 100.</li>
+            <li>Cluster names and report sentences are templates over the numbers.</li>
+            <li>Fixed seed: the same variables and k give the same clusters on every run.</li>
+            <li>13 automated tests, including one that checks the clustering recovers groups planted in the sample.</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer>A course project, Programming 2, 2026. Data invented; not a measurement.</footer>
+    </div>
+  </section>
+</main>
+
+<script src="tour.js" defer></script>
+</body>
+</html>
