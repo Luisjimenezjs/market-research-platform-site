@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="Market Research Platform — View Builder">
+  <title>View Builder · Market Research</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link href="assets/css/style.min.css" rel="stylesheet">
+  <link href="assets/css/app.css" rel="stylesheet">
+</head>
+
+<body>
+  <div class="preloader">
+    <div class="lds-ripple"><div class="lds-pos"></div><div class="lds-pos"></div></div>
+  </div>
+
+  <div id="main-wrapper" data-theme="light" data-layout="vertical" data-navbarbg="skin6"
+       data-sidebartype="full" data-sidebar-position="fixed" data-header-position="fixed"
+       data-boxed-layout="full">
+
+    <header class="topbar no-print" data-navbarbg="skin6">
+      <nav class="navbar top-navbar navbar-expand-lg">
+        <div class="navbar-header" data-logobg="skin6">
+          <a class="nav-toggler waves-effect d-block d-lg-none" href="javascript:void(0)">
+            <i class="ti-menu ti-close"></i>
+          </a>
+          <div class="navbar-brand">
+            <a href="index.html" class="brand-logo">Market<span> Research</span></a>
+          </div>
+          <a class="topbartoggler d-block d-lg-none" href="javascript:void(0)"
+             data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+            <i class="ti-more"></i>
+          </a>
+        </div>
+        <div class="navbar-collapse collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav float-left me-auto ms-3 ps-1">
+            <li class="nav-item d-none d-md-block">
+              <span class="nav-link text-muted" id="study-chip"></span>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <aside class="left-sidebar no-print" data-sidebarbg="skin6">
+      <div class="scroll-sidebar" data-sidebarbg="skin6">
+        <nav class="sidebar-nav">
+          <ul id="sidebarnav">
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="index.html"><i data-feather="grid" class="feather-icon"></i>
+                <span class="hide-menu">Dashboard</span></a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="report.html"><i data-feather="file-text" class="feather-icon"></i>
+                <span class="hide-menu">Standard Report</span></a>
+            </li>
+            <li class="sidebar-item selected">
+              <a class="sidebar-link" href="builder.html"><i data-feather="sliders" class="feather-icon"></i>
+                <span class="hide-menu">View Builder</span></a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="segmentation.html"><i data-feather="users" class="feather-icon"></i>
+                <span class="hide-menu">Segmentation</span></a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="page-wrapper">
+      <div class="page-breadcrumb no-print">
+        <div class="row">
+          <div class="col-7 align-self-center">
+            <h3 class="page-title text-truncate text-dark font-weight-medium mb-1">View Builder</h3>
+            <nav aria-label="breadcrumb">
+              <ol class="breadcrumb m-0 p-0">
+                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item active">Builder</li>
+              </ol>
+            </nav>
+          </div>
+          <div class="col-5 align-self-center text-end">
+            <button class="btn btn-outline-secondary rounded-pill px-3 me-2" id="btn-clear">Clear canvas</button>
+            <button class="btn btn-primary rounded-pill px-4" id="btn-export">
+              <i data-feather="printer" class="feather-icon" style="width:15px;height:15px"></i>
+              Export view
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container-fluid">
+        <div class="row">
+
+          <!-- ============ Panel de variables ============ -->
+          <div class="col-12 col-xl-3 mb-4 no-print">
+            <div class="card bd-side">
+              <div class="card-body">
+                <h5 class="card-title mb-1">Variables</h5>
+                <p class="text-muted font-12 mb-2">Tick a question to drop it on the canvas.</p>
+                <input class="form-control mb-2" id="bd-q" placeholder="Search by code or text…" autocomplete="off">
+                <select class="form-control font-12" id="bd-obj">
+                  <option value="">All objectives</option>
+                </select>
+                <div class="bd-list" id="bd-list"></div>
+              </div>
+            </div>
+
+            <div class="card bd-side mt-4">
+              <div class="card-body">
+                <h5 class="card-title mb-1">Compare segments</h5>
+                <p class="text-muted font-12 mb-2">
+                  Drop additional export files with the same format (one per filter, e.g.
+                  <code>total_sample_men.json</code>) to compare them against Total.
+                </p>
+                <div class="bd-drop" id="bd-drop">
+                  <i data-feather="upload-cloud" style="width:22px;height:22px"></i>
+                  <div class="mt-2">Drop <strong>.json</strong> files here<br>or click to browse</div>
+                  <input type="file" id="bd-file" accept=".json,application/json" multiple hidden>
+                </div>
+                <div class="mt-3" id="bd-files"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============ Lienzo ============ -->
+          <div class="col-12 col-xl-9">
+            <div class="notice no-print">
+              <i data-feather="info" style="width:17px;height:17px"></i>
+              <div>
+                <strong>About crosses.</strong> This file holds top-line results only — one distribution
+                per question, with no respondent-level records. A true cross such as “P1 by F1 age group” cannot be
+                computed from it, so nothing here invents one. What you can do: compose and compare
+                distributions side by side, and load one export per segment to compare them against Total.
+              </div>
+            </div>
+
+            <div id="bd-canvas" class="row bd-canvas"></div>
+            <div class="empty-state" id="bd-empty">
+              <i data-feather="layout" style="width:34px;height:34px;opacity:.35"></i>
+              <p class="mt-3 mb-0">Your canvas is empty. Pick questions from the left panel.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="footer text-center text-muted no-print">
+        Market Research Platform · front-end demo · data: <span id="src-name"></span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="assets/js/vendor/jquery.min.js"></script>
+  <script src="assets/js/vendor/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/vendor/app-style-switcher.js"></script>
+  <script src="assets/js/vendor/feather.min.js"></script>
+  <script src="assets/js/vendor/perfect-scrollbar.jquery.min.js"></script>
+  <script src="assets/js/vendor/sidebarmenu.js"></script>
+  <script src="assets/js/vendor/custom.min.js"></script>
+  <script src="assets/js/vendor/apexcharts.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/objectives.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/builder.js"></script>
+</body>
+</html>

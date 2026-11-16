@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="Market Research Platform — Segmentation">
+  <title>Segmentation · Market Research</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link href="assets/css/style.min.css" rel="stylesheet">
+  <link href="assets/css/app.css" rel="stylesheet">
+</head>
+
+<body>
+  <div class="preloader">
+    <div class="lds-ripple"><div class="lds-pos"></div><div class="lds-pos"></div></div>
+  </div>
+
+  <div id="main-wrapper" data-theme="light" data-layout="vertical" data-navbarbg="skin6"
+       data-sidebartype="full" data-sidebar-position="fixed" data-header-position="fixed"
+       data-boxed-layout="full">
+
+    <header class="topbar no-print" data-navbarbg="skin6">
+      <nav class="navbar top-navbar navbar-expand-lg">
+        <div class="navbar-header" data-logobg="skin6">
+          <a class="nav-toggler waves-effect d-block d-lg-none" href="javascript:void(0)">
+            <i class="ti-menu ti-close"></i>
+          </a>
+          <div class="navbar-brand">
+            <a href="index.html" class="brand-logo">Market<span> Research</span></a>
+          </div>
+          <a class="topbartoggler d-block d-lg-none" href="javascript:void(0)"
+             data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+            <i class="ti-more"></i>
+          </a>
+        </div>
+        <div class="navbar-collapse collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav float-left me-auto ms-3 ps-1">
+            <li class="nav-item d-none d-md-block">
+              <span class="nav-link text-muted" id="study-chip"></span>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <aside class="left-sidebar no-print" data-sidebarbg="skin6">
+      <div class="scroll-sidebar" data-sidebarbg="skin6">
+        <nav class="sidebar-nav">
+          <ul id="sidebarnav">
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="index.html"><i data-feather="grid" class="feather-icon"></i>
+                <span class="hide-menu">Dashboard</span></a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="report.html"><i data-feather="file-text" class="feather-icon"></i>
+                <span class="hide-menu">Standard Report</span></a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="builder.html"><i data-feather="sliders" class="feather-icon"></i>
+                <span class="hide-menu">View Builder</span></a>
+            </li>
+            <li class="sidebar-item selected">
+              <a class="sidebar-link" href="segmentation.html"><i data-feather="users" class="feather-icon"></i>
+                <span class="hide-menu">Segmentation</span></a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="page-wrapper">
+      <div class="page-breadcrumb no-print">
+        <div class="row">
+          <div class="col-7 align-self-center">
+            <h3 class="page-title text-truncate text-dark font-weight-medium mb-1">Segmentation</h3>
+            <nav aria-label="breadcrumb">
+              <ol class="breadcrumb m-0 p-0">
+                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item active">Segmentation</li>
+              </ol>
+            </nav>
+          </div>
+          <div class="col-5 align-self-center text-end">
+            <button class="btn btn-primary rounded-pill px-4" id="btn-export">
+              <i data-feather="printer" class="feather-icon" style="width:15px;height:15px"></i>
+              Export
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container-fluid">
+        <div class="row">
+
+          <!-- ============ Model ============ -->
+          <div class="col-12 col-xl-3 mb-4 no-print">
+            <div class="card bd-side">
+              <div class="card-body">
+                <h5 class="card-title mb-1">Model</h5>
+                <p class="text-muted font-12 mb-3">K-prototypes: numeric and categorical variables together.</p>
+
+                <label class="seg-label" for="seg-k">Number of clusters (k)</label>
+                <select class="form-control mb-3" id="seg-k">
+                  <option>2</option><option selected>3</option><option>4</option>
+                  <option>5</option><option>6</option>
+                </select>
+
+                <div class="row g-2 mb-1">
+                  <div class="col-6">
+                    <label class="seg-label" for="seg-gamma">Weight γ</label>
+                    <input class="form-control" id="seg-gamma" type="number" min="0" step="0.1" value="0.5">
+                  </div>
+                  <div class="col-6">
+                    <label class="seg-label" for="seg-seed">Seed</label>
+                    <input class="form-control" id="seg-seed" type="number" min="0" step="1" value="7">
+                  </div>
+                </div>
+                <p class="text-muted font-12 mb-3">
+                  γ is what one categorical mismatch costs, against numeric distances in standard
+                  deviations. 0.5 sits in the range Huang suggests. The seed makes a run repeatable.
+                </p>
+
+                <button class="btn btn-primary rounded-pill w-100" id="btn-run">
+                  <i data-feather="play" class="feather-icon" style="width:15px;height:15px"></i>
+                  Run segmentation
+                </button>
+                <div class="seg-error" id="seg-error" role="alert"></div>
+              </div>
+            </div>
+
+            <div class="card bd-side mt-4">
+              <div class="card-body">
+                <div class="d-flex align-items-center mb-1">
+                  <h5 class="card-title mb-0">Variables</h5>
+                  <span class="ms-auto font-12 text-muted" id="seg-count"></span>
+                </div>
+                <p class="text-muted font-12 mb-2">Tick what goes into the model.</p>
+                <div class="mb-2">
+                  <button class="btn btn-sm btn-outline-primary rounded-pill" id="sel-default">Default</button>
+                  <button class="btn btn-sm btn-outline-secondary rounded-pill" id="sel-none">Clear</button>
+                </div>
+                <div class="bd-list" id="seg-vars"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============ Results ============ -->
+          <div class="col-12 col-xl-9">
+            <div class="notice">
+              <i data-feather="info" style="width:17px;height:17px"></i>
+              <div>
+                <strong>Respondent-level sample.</strong> This screen alone reads one record per
+                respondent: <span id="seg-n"></span> respondents, <strong>invented</strong> for testing
+                the module, not surveyed. The dashboard, report and view builder read the top-line
+                export, where no respondent records exist and no crosses are computed.
+              </div>
+            </div>
+
+            <div class="row" id="seg-kpis"></div>
+
+            <div class="row">
+              <div class="col-12 col-lg-6 mb-4">
+                <div class="card viz-card"><div class="card-body">
+                  <div class="viz-head"><h3 class="viz-title">Cluster sizes</h3></div>
+                  <p class="viz-note">Respondents in each cluster, out of the whole sample.</p>
+                  <div id="seg-sizes"></div>
+                </div></div>
+              </div>
+              <div class="col-12 col-lg-6 mb-4">
+                <div class="card viz-card"><div class="card-body">
+                  <div class="viz-head"><h3 class="viz-title">Choosing k: total cost by number of clusters</h3></div>
+                  <p class="viz-note">Same variables, γ and seed. Where the curve flattens, another cluster stops paying off. The k in use is marked.</p>
+                  <div id="seg-curve"></div>
+                </div></div>
+              </div>
+              <div class="col-12 mb-4" id="seg-num-wrap">
+                <div class="card viz-card"><div class="card-body">
+                  <div class="viz-head"><h3 class="viz-title">Numeric profile: each cluster's mean, in standard deviations from the sample mean</h3></div>
+                  <p class="viz-note">0 is the sample average. Bars to the right are above it, to the left below it.</p>
+                  <div id="seg-num"></div>
+                </div></div>
+              </div>
+            </div>
+
+            <div class="row" id="seg-profiles"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="footer text-center text-muted no-print">
+        Market Research Platform · front-end demo · data: <span id="src-name"></span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="assets/js/vendor/jquery.min.js"></script>
+  <script src="assets/js/vendor/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/vendor/app-style-switcher.js"></script>
+  <script src="assets/js/vendor/feather.min.js"></script>
+  <script src="assets/js/vendor/perfect-scrollbar.jquery.min.js"></script>
+  <script src="assets/js/vendor/sidebarmenu.js"></script>
+  <script src="assets/js/vendor/custom.min.js"></script>
+  <script src="assets/js/vendor/apexcharts.min.js"></script>
+  <script src="assets/js/respondents.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/kprototypes.js"></script>
+  <script src="assets/js/segmentation.js"></script>
+</body>
+</html>

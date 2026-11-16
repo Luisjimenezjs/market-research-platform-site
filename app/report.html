@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="Market Research Platform — Standard Report builder">
+  <title>Standard Report · Market Research</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link href="assets/css/style.min.css" rel="stylesheet">
+  <link href="assets/css/app.css" rel="stylesheet">
+</head>
+
+<body>
+  <div class="preloader">
+    <div class="lds-ripple"><div class="lds-pos"></div><div class="lds-pos"></div></div>
+  </div>
+
+  <div id="main-wrapper" data-theme="light" data-layout="vertical" data-navbarbg="skin6"
+       data-sidebartype="full" data-sidebar-position="fixed" data-header-position="fixed"
+       data-boxed-layout="full">
+
+    <header class="topbar no-print" data-navbarbg="skin6">
+      <nav class="navbar top-navbar navbar-expand-lg">
+        <div class="navbar-header" data-logobg="skin6">
+          <a class="nav-toggler waves-effect d-block d-lg-none" href="javascript:void(0)">
+            <i class="ti-menu ti-close"></i>
+          </a>
+          <div class="navbar-brand">
+            <a href="index.html" class="brand-logo">Market<span> Research</span></a>
+          </div>
+          <a class="topbartoggler d-block d-lg-none" href="javascript:void(0)"
+             data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+            <i class="ti-more"></i>
+          </a>
+        </div>
+        <div class="navbar-collapse collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav float-left me-auto ms-3 ps-1">
+            <li class="nav-item d-none d-md-block">
+              <span class="nav-link text-muted" id="study-chip"></span>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <aside class="left-sidebar no-print" data-sidebarbg="skin6">
+      <div class="scroll-sidebar" data-sidebarbg="skin6">
+        <nav class="sidebar-nav">
+          <ul id="sidebarnav">
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="index.html"><i data-feather="grid" class="feather-icon"></i>
+                <span class="hide-menu">Dashboard</span></a>
+            </li>
+            <li class="sidebar-item selected">
+              <a class="sidebar-link" href="report.html"><i data-feather="file-text" class="feather-icon"></i>
+                <span class="hide-menu">Standard Report</span></a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="builder.html"><i data-feather="sliders" class="feather-icon"></i>
+                <span class="hide-menu">View Builder</span></a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="segmentation.html"><i data-feather="users" class="feather-icon"></i>
+                <span class="hide-menu">Segmentation</span></a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="page-wrapper">
+      <div class="page-breadcrumb no-print">
+        <div class="row">
+          <div class="col-7 align-self-center">
+            <h3 class="page-title text-truncate text-dark font-weight-medium mb-1">Standard Report</h3>
+            <nav aria-label="breadcrumb">
+              <ol class="breadcrumb m-0 p-0">
+                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item active">Report</li>
+              </ol>
+            </nav>
+          </div>
+          <div class="col-5 align-self-center text-end">
+            <button class="btn btn-primary rounded-pill px-4" id="btn-download">
+              <i data-feather="download" class="feather-icon" style="width:15px;height:15px"></i>
+              Generate &amp; Download
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container-fluid">
+        <div class="row">
+
+          <!-- ============ Selection panel ============ -->
+          <div class="col-12 col-xl-4 mb-4 no-print">
+            <div class="card rb-panel">
+              <div class="card-body">
+                <h5 class="card-title mb-1">Report content</h5>
+                <p class="text-muted font-12 mb-3">Pick the objectives and questions you want in the document.</p>
+
+                <div class="rb-summary" id="summary"></div>
+
+                <div class="d-flex gap-2 mb-3">
+                  <button class="btn btn-sm btn-outline-primary rounded-pill" id="sel-all">Select all</button>
+                  <button class="btn btn-sm btn-outline-secondary rounded-pill" id="sel-none">Clear</button>
+                </div>
+
+                <div class="rb-scroll" id="sections"></div>
+              </div>
+            </div>
+
+            <div class="card rb-panel mt-4">
+              <div class="card-body">
+                <h5 class="card-title mb-3">Report options</h5>
+
+                <div class="mb-3">
+                  <label class="form-label font-12 text-muted">Title</label>
+                  <input class="form-control" id="opt-title" value="Media Consumption Study">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label font-12 text-muted">Subtitle</label>
+                  <input class="form-control" id="opt-subtitle" value="Dominican Republic · Standard Report">
+                </div>
+
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="checkbox" id="opt-cover" checked>
+                  <label class="form-check-label font-13" for="opt-cover">Include cover</label>
+                </div>
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="checkbox" id="opt-facts" checked>
+                  <label class="form-check-label font-13" for="opt-facts">Include technical sheet &amp; contents</label>
+                </div>
+                <div class="form-check mb-3">
+                  <input class="form-check-input" type="checkbox" id="opt-analysis" checked>
+                  <label class="form-check-label font-13" for="opt-analysis">Include analysis block per objective</label>
+                </div>
+
+                <label class="form-label font-12 text-muted">Show for each question</label>
+                <select class="form-control" id="opt-show">
+                  <option value="chart">Chart only</option>
+                  <option value="both" selected>Chart and data table</option>
+                  <option value="table">Data table only</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============ Vista previa ============ -->
+          <div class="col-12 col-xl-8">
+            <div class="d-flex align-items-center mb-2 no-print">
+              <h5 class="mb-0">Preview</h5>
+              <span class="ms-auto text-muted font-12" id="preview-count"></span>
+            </div>
+            <div class="report-doc" id="doc"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="footer text-center text-muted no-print">
+        Market Research Platform · front-end demo · data: <span id="src-name"></span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="assets/js/vendor/jquery.min.js"></script>
+  <script src="assets/js/vendor/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/vendor/app-style-switcher.js"></script>
+  <script src="assets/js/vendor/feather.min.js"></script>
+  <script src="assets/js/vendor/perfect-scrollbar.jquery.min.js"></script>
+  <script src="assets/js/vendor/sidebarmenu.js"></script>
+  <script src="assets/js/vendor/custom.min.js"></script>
+  <script src="assets/js/vendor/apexcharts.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/objectives.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/report.js"></script>
+</body>
+</html>
