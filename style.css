@@ -218,3 +218,22 @@ p { margin: 0; }
   .caption .figure { margin-top: 1rem; }
   .close-cols { grid-template-columns: 1fr; }
 }
+
+/* ---------- the 30-second video, between the hero and frame 1 ---------- */
+.promo-video {
+  padding: var(--pad) calc(var(--rail-w) + var(--pad) * 0.5) var(--pad) var(--pad);
+  border-top: 1px solid var(--line);
+  scroll-snap-align: start;
+}
+.promo-video video {
+  display: block; width: 100%; height: auto;
+  max-height: calc(100svh - var(--pad) * 2 - 4rem); max-width: calc((100svh - var(--pad) * 2 - 4rem) * 16 / 9);
+  border-radius: 6px; background: var(--ground-2);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.9), 0 0 0 1px var(--line);
+}
+.promo-video p { margin-top: 1rem; color: var(--ink-2); max-width: 68ch; }
+.promo-video + .frame { border-top: 1px solid var(--line); }
+@media (max-width: 52rem) {
+  .promo-video { padding-top: 5rem; padding-bottom: 3rem; }
+  .promo-video video { max-height: none; max-width: 100%; }
+}
