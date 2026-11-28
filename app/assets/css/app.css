@@ -509,6 +509,8 @@ body { background: var(--page-plane); }
 .layout-hint td.num { text-align: right; font-variant-numeric: tabular-nums; }
 
 .read-report { font-size: 13px; }
+.demo-note { margin-bottom: 16px; font-size: 13px; }
+.demo-note a { color: #6d4d00; text-decoration: underline; font-weight: 600; }
 .rr-stats { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 6px 0 10px; }
 .rr-stats div { color: var(--ink-muted); font-size: 12px; }
 .rr-stats b { display: block; color: #1c2d41; font-size: 18px; font-weight: 500; font-variant-numeric: tabular-nums; }

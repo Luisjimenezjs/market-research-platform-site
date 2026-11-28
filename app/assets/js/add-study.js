@@ -122,9 +122,19 @@
     showPreview({ study: study, parsed: parsed, kind: "Excel" });
   }
 
+  /* Shown on every upload: this screen is a demonstration and reads one fixed layout. */
+  var DEMO_NOTE =
+    '<div class="notice demo-note" role="status">' +
+      '<i data-feather="info" style="width:16px;height:16px"></i>' +
+      "<div><b>We are still working on this for you!</b> This is just a demo. " +
+      "For now your data has to follow one format: any title rows, then a header row with " +
+      "<b>Variable</b>, <b>Answer</b>, <b>%</b> and <b>Base</b>, and one row per answer. " +
+      '<a href="javascript:void(0)" data-demo-template>Download the template</a>.</div>' +
+    "</div>";
+
   function renderReport(r, file, sheet) {
     $("report-card").hidden = false;
-    var html = '<h4 class="card-title mb-1">Read report</h4>' +
+    var html = DEMO_NOTE + '<h4 class="card-title mb-1">Read report</h4>' +
       '<div class="font-12 text-muted">' + esc(file) + (sheet ? " · sheet “" + esc(sheet) + "”" : "") +
       (r.headerRow ? " · header on row " + r.headerRow : "") + "</div>";
     if (!r.ok) {
@@ -150,12 +160,17 @@
         r.warnings.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul></div>";
     }
     $("read-report").innerHTML = html;
+    if (window.feather) feather.replace();
   }
 
   function showError(file, msg) {
     renderReport({ ok: false, error: msg, skipped: [], warnings: [] }, file, "");
     closePreview();
   }
+
+  $("read-report").addEventListener("click", function (e) {
+    if (e.target.closest("[data-demo-template]")) $("dl-template").click();
+  });
 
   /* Template: the expected layout, with two example questions. */
   $("dl-template").addEventListener("click", function () {
