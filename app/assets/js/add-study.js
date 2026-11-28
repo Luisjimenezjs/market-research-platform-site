@@ -140,21 +140,24 @@
     if (!r.ok) {
       html += '<p class="rr-err mt-2 mb-0"><b>Nothing imported.</b> ' + esc(r.error) + "</p>";
     } else {
+      var dropped = r.skipped.filter(function (s) { return !s.kept; });
+      var kept = r.skipped.filter(function (s) { return s.kept; });
       html += '<div class="rr-stats">' +
         "<div><b>" + r.order.length + "</b>variables</div>" +
         "<div><b>" + r.answerRows + "</b>answer rows read</div>" +
-        "<div><b>" + r.skipped.length + "</b>rows skipped</div>" +
+        "<div><b>" + dropped.length + "</b>rows skipped</div>" +
         "<div><b>" + r.warnings.length + "</b>warnings</div></div>";
       html += r.skipped.length || r.warnings.length ? "" :
         '<p class="rr-ok mb-0">Every row under the header was read.</p>';
     }
-    if (r.skipped.length) {
-      html += '<div class="mt-2"><b class="font-13">Skipped rows</b><ul class="rr-list">' +
-        r.skipped.slice(0, 12).map(function (s) {
-          return "<li>Row " + s.row + ": " + esc(s.reason) + "</li>";
-        }).join("") +
-        (r.skipped.length > 12 ? "<li>… and " + (r.skipped.length - 12) + " more</li>" : "") + "</ul></div>";
-    }
+    var rowList = function (title, list) {
+      if (!list.length) return "";
+      return '<div class="mt-2"><b class="font-13">' + title + '</b><ul class="rr-list">' +
+        list.slice(0, 12).map(function (s) { return "<li>Row " + s.row + ": " + esc(s.reason) + "</li>"; }).join("") +
+        (list.length > 12 ? "<li>… and " + (list.length - 12) + " more</li>" : "") + "</ul></div>";
+    };
+    html += rowList("Skipped rows", r.skipped.filter(function (s) { return !s.kept; }));
+    html += rowList("Kept, with a note", r.skipped.filter(function (s) { return s.kept; }));
     if (r.warnings.length) {
       html += '<div class="mt-2"><b class="font-13">Warnings</b><ul class="rr-list">' +
         r.warnings.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul></div>";
@@ -259,8 +262,9 @@
 
   function closePreview() {
     Viz.destroyAll();
+    Insights.unmount(pv.ai);           // a render still pending must not refill a closed preview
     pv.root.hidden = true;
-    pv.grid.innerHTML = pv.ai.innerHTML = pv.kpis.innerHTML = "";
+    pv.grid.innerHTML = pv.kpis.innerHTML = "";
     state.current = null;
     window.STUDY = MAIN;
   }
@@ -395,6 +399,7 @@
     $("db-log").innerHTML = "";
     $("db-schema").hidden = true;
     $("db-map").hidden = true;
+    $("db-import").disabled = false;   // its re-enable timer was just cleared
   }
 
   function log(lines, done) {

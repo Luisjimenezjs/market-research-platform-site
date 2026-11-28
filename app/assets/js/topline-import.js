@@ -96,7 +96,7 @@ window.ToplineImport = (function () {
       if (!blank(base)) {
         var b = toNumber(base, false);
         if (isNaN(b)) {
-          skipped.push({ row: rowNo, reason: "base is not a number: " + JSON.stringify(String(base)) +
+          skipped.push({ row: rowNo, kept: true, reason: "base is not a number: " + JSON.stringify(String(base)) +
                          " (kept the row, base unknown)" });
         } else {
           n = Math.trunc(b);

@@ -65,7 +65,7 @@ window.Insights = (function () {
       f.kind = "multi";
       f.headline = q(top[0]) + " has the widest reach, at " + pct(top[1]);
       f.detail = "Respondents chose " + (v.sum / 100).toFixed(1) + " options on average; " +
-        (wide === 1 ? "one option reaches" : wide + " options reach") + " more than half the base.";
+        (wide === 0 ? "no option reaches" : wide === 1 ? "one option reaches" : wide + " options reach") + " more than half the base.";
       if (none && none[1] >= 20 && none[0] !== top[0]) {
         f.detail += " " + q(none[0]) + " at " + pct(none[1]) + " is a sizeable group outside every option.";
       }
@@ -103,7 +103,9 @@ window.Insights = (function () {
     } else {
       f.kind = "plurality";
       f.headline = q(top[0]) + " leads at " + pct(top[1]) + ", short of a majority";
-      f.detail = q(second[0]) + " follows " + pts(gap) + " points behind; the top two answers cover " + pct(cover) + " of the base.";
+      f.detail = second
+        ? q(second[0]) + " follows " + pts(gap) + " points behind; the top two answers cover " + pct(cover) + " of the base."
+        : "It is the only answer the file gives for this question.";
     }
     return f;
   }
@@ -329,10 +331,11 @@ window.Insights = (function () {
         var b = e.target.closest("[data-ai]");
         if (!b) return;
         var txt = plainText(res);
-        var done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1400); };
+        var say = function (t) { b.textContent = t; setTimeout(function () { b.textContent = "Copy"; }, 1400); };
+        var done = function () { say("Copied"); };
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).then(done, function () { b.textContent = "Copy failed"; });
-        } else { b.textContent = "Copy failed"; }
+          navigator.clipboard.writeText(txt).then(done, function () { say("Copy failed"); });
+        } else { say("Copy failed"); }
       });
     }
 
@@ -340,5 +343,8 @@ window.Insights = (function () {
     setTimeout(render, opts.delay == null ? 900 : opts.delay);
   }
 
-  return { analyze: analyze, panelHtml: panelHtml, plainText: plainText, mount: mount };
+  /** Cancels a pending render and empties the panel. */
+  function unmount(el) { el._aiToken = {}; el.innerHTML = ""; }
+
+  return { analyze: analyze, panelHtml: panelHtml, plainText: plainText, mount: mount, unmount: unmount };
 })();
