@@ -1,7 +1,8 @@
 /* ---------------------------------------------------------------------------
  * insights.js - the "Analysis · Powered by AI" panel.
  *
- * DEMONSTRATION MOCK-UP. Despite the badge, no language model is called. Every
+ * DEMONSTRATION MOCK-UP. Despite the badge, no language model is called and the
+ * panel makes no network request of any kind: the text is fixed. Every
  * sentence is written by deterministic templates from the distributions in
  * window.STUDY, the same way the standard report's analysis block is written.
  * The panel footer says so, and every figure quoted can be checked against the
@@ -253,7 +254,6 @@ window.Insights = (function () {
           '<span class="ai-badge">Powered by AI</span>' +
           '<span class="ai-tools">' +
             '<button type="button" class="ai-btn" data-ai="copy">Copy</button>' +
-            '<button type="button" class="ai-btn" data-ai="regen">Regenerate</button>' +
           "</span>" +
         "</header>" +
         '<div class="ai-body">' +
@@ -328,7 +328,6 @@ window.Insights = (function () {
         if (fb && opts.onFinding) { opts.onFinding(fb.getAttribute("data-key")); return; }
         var b = e.target.closest("[data-ai]");
         if (!b) return;
-        if (b.getAttribute("data-ai") === "regen") { mount(el, items, opts); return; }
         var txt = plainText(res);
         var done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1400); };
         if (navigator.clipboard && navigator.clipboard.writeText) {
