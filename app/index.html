@@ -7,7 +7,7 @@
   <title>Dashboard · Market Research</title>
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <link href="assets/css/style.min.css" rel="stylesheet">
-  <link href="assets/css/app.css?v=20261128b" rel="stylesheet">
+  <link href="assets/css/app.css?v=20261128c" rel="stylesheet">
 </head>
 
 <body>
@@ -38,20 +38,6 @@
           <ul class="navbar-nav float-left me-auto ms-3 ps-1">
             <li class="nav-item d-none d-md-block">
               <span class="nav-link text-muted" id="study-chip"></span>
-            </li>
-          </ul>
-          <ul class="navbar-nav float-end">
-            <li class="nav-item d-none d-md-block">
-              <div class="customize-input mt-3 me-3">
-                <input class="form-control custom-shadow custom-radius border-0 bg-white"
-                       type="search" id="q" placeholder="Search questions…" autocomplete="off">
-              </div>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="report.html">
-                <i data-feather="download" class="svg-icon"></i>
-                <span class="ms-1 d-none d-lg-inline-block">Report</span>
-              </a>
             </li>
           </ul>
         </div>
@@ -90,7 +76,10 @@
 
       <div class="container-fluid">
         <div class="row" id="kpis"></div>
-        <div class="obj-tabs" id="tabs"></div>
+        <div class="obj-bar">
+          <div class="obj-tabs" id="tabs"></div>
+          <input class="form-control obj-search" type="search" id="q" placeholder="Search questions…" autocomplete="off" aria-label="Search the questions of this objective">
+        </div>
         <div class="obj-header" id="obj-header"></div>
         <div id="ai-panel"></div>
         <div class="row" id="grid"></div>
@@ -112,9 +101,9 @@
   <script src="assets/js/vendor/apexcharts.min.js"></script>
   <script src="assets/js/data.js"></script>
   <script src="assets/js/objectives.js"></script>
-  <script src="assets/js/nav.js?v=20261128b"></script>
+  <script src="assets/js/nav.js?v=20261128c"></script>
   <script src="assets/js/charts.js"></script>
   <script src="assets/js/insights.js"></script>
-  <script src="assets/js/dashboard.js?v=20261128b"></script>
+  <script src="assets/js/dashboard.js?v=20261128c"></script>
 </body>
 </html>

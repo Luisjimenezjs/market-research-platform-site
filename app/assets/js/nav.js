@@ -2,7 +2,8 @@
  * nav.js - the sidebar, the same on every screen.
  *
  * One definition replaces the five hand-copied menus that had drifted apart.
- * Every screen gets: Add Study first, then the study's screens, then one entry
+ * Every screen gets the same top-bar actions (Add study, Report) and the same
+ * sidebar: Add Study first, then the study's screens, then one entry
  * per research objective (from objectives.js), each opening the dashboard on
  * that objective. The current screen, and on the dashboard the current
  * objective, are marked; the mark follows the URL hash as objectives change.
@@ -81,6 +82,24 @@
       pageLink.classList.add("active");
       pageLink.parentNode.classList.add("selected");
     }
+  }
+
+  /* Top bar: the same actions on every screen, whatever the page's HTML carried. */
+  var bar = document.getElementById("navbarSupportedContent");
+  if (bar) {
+    [].forEach.call(bar.querySelectorAll("ul.navbar-nav.float-end"), function (u) { u.parentNode.removeChild(u); });
+    var act = function (href, label, icon) {
+      var on = page === href ? " is-current" : "";
+      return '<li class="nav-item"><a class="nav-link top-act' + on + '" href="' + href + '"' +
+        (on ? ' aria-current="page"' : "") + '>' +
+        '<i data-feather="' + icon + '" class="svg-icon"></i>' +
+        '<span class="ms-1 d-none d-lg-inline-block">' + esc(label) + "</span></a></li>";
+    };
+    bar.insertAdjacentHTML("beforeend",
+      '<ul class="navbar-nav float-end top-actions">' +
+        act("add-study.html", "Add study", "upload-cloud") +
+        act("report.html", "Report", "download") +
+      "</ul>");
   }
 
   mark();
