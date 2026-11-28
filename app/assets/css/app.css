@@ -67,8 +67,8 @@ body { background: var(--page-plane); }
 /* Shared top bar (nav.js) and the dashboard search beside the objective tabs */
 .top-actions { gap: 4px; margin-right: 8px; }
 .top-actions { align-items: center; align-self: center; }
-.top-actions .top-act { display: flex; align-items: center; border-radius: 20px; padding: 8px 14px !important; line-height: 1.2 !important; height: auto !important; margin: 0; }
-.top-actions .top-act:hover { background: var(--brand-soft); color: var(--brand); }
+.top-actions .top-act { color: var(--ink-secondary) !important; display: flex; align-items: center; border-radius: 20px; padding: 8px 14px !important; line-height: 1.2 !important; height: auto !important; margin: 0; }
+.top-actions .top-act:hover, .top-actions .top-act.is-current { background: var(--brand-soft); color: var(--brand) !important; }
 .top-actions .top-act.is-current { background: var(--brand-soft); color: var(--brand); }
 .obj-bar { display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
 .obj-bar .obj-tabs { flex: 1 1 auto; margin-bottom: 0; }
