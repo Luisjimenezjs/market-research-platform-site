@@ -195,6 +195,8 @@
       <h2 id="h5">Future improvements</h2>
       <div class="close-try">
         <p><strong><a href="app/index.html">Open the live app</a></strong>. It runs in your browser with the same invented data as the frames above; nothing is uploaded. To repeat the segment comparison in frame 2, download <a href="app/samples/segment_santiago_18_34.json" download>segment_santiago_18_34.json</a> and drop it into <em>Compare segments</em> in the view builder.</p>
+        <p><strong>New:</strong> <a href="app/add-study.html">Add Study</a>: drop an Excel or CSV top-line (or press <em>Load the sample now</em>) and see it read, charted and explained. Every objective now opens with an analysis panel, &ldquo;Powered by AI&rdquo;, written from the chart&rsquo;s own figures.</p>
+        <p><strong><a href="slides/">The five-minute talk: slides</a></strong>.</p>
         <p>Questions? <a href="https://github.com/Luisjimenezjs/market-research-platform-site/issues">Open an issue on this page&rsquo;s repository</a>.</p>
       </div>
 
@@ -211,9 +213,9 @@
           <ul>
             <li>The data is invented for the course. No one was surveyed, and every screen that could be mistaken for real data says so.</li>
             <li>It never computes a cross-tab from a top-line export, which has no respondent records. Segments are compared by loading one export per segment; clustering runs only on the separate invented sample of 100.</li>
-            <li>Cluster names and report sentences are templates over the numbers.</li>
+            <li>Cluster names, report sentences and the analysis panel are templates over the numbers, not a language model.</li>
             <li>Fixed seed: the same variables and k give the same clusters on every run.</li>
-            <li>13 automated tests, including one that checks the clustering recovers groups planted in the sample.</li>
+            <li>24 automated tests, including one that checks the clustering recovers groups planted in the sample and one that holds the browser&rsquo;s Excel reader to the Python importer.</li>
           </ul>
         </div>
       </div>

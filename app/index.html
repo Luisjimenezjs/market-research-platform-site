@@ -7,7 +7,7 @@
   <title>Dashboard · Market Research</title>
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <link href="assets/css/style.min.css" rel="stylesheet">
-  <link href="assets/css/app.css" rel="stylesheet">
+  <link href="assets/css/app.css?v=20261128b" rel="stylesheet">
 </head>
 
 <body>
@@ -62,30 +62,7 @@
     <aside class="left-sidebar" data-sidebarbg="skin6">
       <div class="scroll-sidebar" data-sidebarbg="skin6">
         <nav class="sidebar-nav">
-          <ul id="sidebarnav">
-            <li class="sidebar-item">
-              <a class="sidebar-link" href="index.html" aria-expanded="false">
-                <i data-feather="grid" class="feather-icon"></i><span class="hide-menu">Dashboard</span>
-              </a>
-            </li>
-            <li class="sidebar-item">
-              <a class="sidebar-link" href="report.html" aria-expanded="false">
-                <i data-feather="file-text" class="feather-icon"></i><span class="hide-menu">Standard Report</span>
-              </a>
-            </li>
-            <li class="sidebar-item">
-              <a class="sidebar-link" href="builder.html" aria-expanded="false">
-                <i data-feather="sliders" class="feather-icon"></i><span class="hide-menu">View Builder</span>
-              </a>
-            </li>
-            <li class="list-divider"></li>
-            <li class="nav-small-cap"><span class="hide-menu">Objectives</span></li>
-            <!-- inyectado por dashboard.js -->
-            <li class="sidebar-item">
-              <a class="sidebar-link" href="segmentation.html"><i data-feather="users" class="feather-icon"></i>
-                <span class="hide-menu">Segmentation</span></a>
-            </li>
-          </ul>
+          <ul id="sidebarnav"><!-- rendered by assets/js/nav.js --></ul>
         </nav>
       </div>
     </aside>
@@ -104,6 +81,8 @@
             </nav>
           </div>
           <div class="col-5 align-self-center text-end">
+            <a href="add-study.html" class="btn btn-outline-primary rounded-pill px-4 me-2">
+              <i data-feather="plus" style="width:16px;height:16px;vertical-align:-3px"></i> Add study</a>
             <a href="report.html" class="btn btn-primary rounded-pill px-4">Generate report</a>
           </div>
         </div>
@@ -113,6 +92,7 @@
         <div class="row" id="kpis"></div>
         <div class="obj-tabs" id="tabs"></div>
         <div class="obj-header" id="obj-header"></div>
+        <div id="ai-panel"></div>
         <div class="row" id="grid"></div>
       </div>
 
@@ -132,7 +112,9 @@
   <script src="assets/js/vendor/apexcharts.min.js"></script>
   <script src="assets/js/data.js"></script>
   <script src="assets/js/objectives.js"></script>
+  <script src="assets/js/nav.js?v=20261128b"></script>
   <script src="assets/js/charts.js"></script>
-  <script src="assets/js/dashboard.js"></script>
+  <script src="assets/js/insights.js"></script>
+  <script src="assets/js/dashboard.js?v=20261128b"></script>
 </body>
 </html>

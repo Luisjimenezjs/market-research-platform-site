@@ -9,9 +9,9 @@
   var gridEl = document.getElementById("grid");
   var headEl = document.getElementById("obj-header");
   var kpiEl = document.getElementById("kpis");
-  var sideEl = document.getElementById("sidebarnav");
   var crumbEl = document.getElementById("crumb");
   var qEl = document.getElementById("q");
+  var aiEl = document.getElementById("ai-panel");
 
   var current = null;
 
@@ -51,16 +51,7 @@
     }).join("");
   }
 
-  function renderSidebar() {
-    var html = OBJECTIVES.map(function (o) {
-      return '<li class="sidebar-item">' +
-        '<a class="sidebar-link" href="#' + o.id + '" data-obj="' + o.id + '">' +
-          '<i data-feather="' + (o.icon || "circle") + '" class="feather-icon"></i>' +
-          '<span class="hide-menu">' + Viz.esc(o.title) + "</span>" +
-        "</a></li>";
-    }).join("");
-    sideEl.insertAdjacentHTML("beforeend", html);
-  }
+  // The sidebar, objectives included, is rendered and marked by nav.js.
 
   /* ------------------------------------------------------------- render */
 
@@ -79,9 +70,6 @@
     [].forEach.call(tabsEl.children, function (b) {
       b.classList.toggle("is-active", b.getAttribute("data-obj") === obj.id);
     });
-    [].forEach.call(sideEl.querySelectorAll("a[data-obj]"), function (a) {
-      a.parentNode.classList.toggle("selected", a.getAttribute("data-obj") === obj.id);
-    });
 
     crumbEl.textContent = obj.title;
     headEl.innerHTML =
@@ -95,15 +83,31 @@
       pending.push(card);
       var wide = Viz.isWide(it);
       return '<div class="col-12 ' + (wide ? "col-xl-8" : "col-md-6 col-xl-4") +
-             ' mb-4" data-card>' + card.html + "</div>";
+             ' mb-4" data-card data-key="' + Viz.esc(Viz.keyOf(it)) + '">' + card.html + "</div>";
     }).join("");
 
     gridEl.innerHTML = html || '<div class="empty-state">This objective has no variables yet.</div>';
     pending.forEach(function (c) { c.draw(gridEl); });
 
+    // Analysis panel for this objective (template-written demo; see insights.js).
+    Insights.mount(aiEl, obj.items, { title: "Analysis · Objective " + obj.num, onFinding: focusCard });
+
     if (window.feather) feather.replace();
     applyFilter();
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /** Scrolls to a chart card from the analysis panel and flashes it. */
+  function focusCard(key) {
+    var col = [].filter.call(gridEl.querySelectorAll("[data-key]"), function (c) {
+      return c.getAttribute("data-key") === key;
+    })[0];
+    if (!col) return;
+    col.style.display = "";
+    col.scrollIntoView({ behavior: "smooth", block: "center" });
+    col.classList.remove("is-flash");
+    void col.offsetWidth;   // restart the animation
+    col.classList.add("is-flash");
   }
 
   /* ---------------------------------------------------------- buscador */
@@ -120,7 +124,6 @@
 
   renderKpis();
   renderTabs();
-  renderSidebar();
 
   Viz.fillChrome();
 

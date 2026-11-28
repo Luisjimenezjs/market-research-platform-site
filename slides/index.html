@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Market Research Platform — five slides</title>
+  <meta name="description" content="Five slides, five minutes: Market Research Platform, a dashboard that reads a market-research top-line by objective.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <style>
+    @font-face { font-family: "Schibsted Grotesk"; src: url("../fonts/schibsted-grotesk-latin.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+    @font-face { font-family: "Azeret Mono"; src: url("../fonts/azeret-mono-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+    :root {
+      --ink: #14213a; --ink-2: #48546a; --muted: #6b7588;
+      --brand: #4c63d9; --brand-soft: #eef1fd; --ai: #7c3aed;
+      --line: #e3e6ee; --paper: #ffffff; --plane: #f6f8fc;
+      --red: #c0392b; --green: #138a5b;
+    }
+    html, body { background: var(--paper); }
+    .reveal { font-family: "Schibsted Grotesk", system-ui, sans-serif; color: var(--ink); font-size: 30px; }
+    .reveal .slides { text-align: left; }
+    .reveal .slides section { height: 100%; box-sizing: border-box; padding: 34px 54px 30px; }
+    .reveal h1, .reveal h2, .reveal h3 { font-family: inherit; color: var(--ink); text-transform: none; letter-spacing: -0.02em; margin: 0; }
+    .reveal h2 { font-size: 54px; font-weight: 700; line-height: 1.08; }
+    .reveal p { margin: 0; line-height: 1.35; }
+    .reveal img { margin: 0; }
+
+    .kicker { font-family: "Azeret Mono", ui-monospace, monospace; font-size: 17px; letter-spacing: .08em;
+              text-transform: uppercase; color: var(--brand); margin-bottom: 14px; display: flex; gap: 12px; align-items: center; }
+    .kicker b { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 8px;
+                background: var(--brand); color: #fff; font-weight: 600; letter-spacing: 0; }
+    .muted { color: var(--muted); }
+    .mono { font-family: "Azeret Mono", ui-monospace, monospace; }
+    .shot { border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 18px 40px -22px rgba(20, 33, 58, .45); display: block; }
+    .src { font-size: 15px; color: var(--muted); margin-top: 10px; }
+
+    .grid { display: grid; gap: 40px; align-items: center; }
+    .g-6-5 { grid-template-columns: 6fr 5fr; }
+    .g-5-7 { grid-template-columns: 5fr 7fr; }
+    .g-2 { grid-template-columns: 1fr 1fr; }
+
+    /* 1 — for whom */
+    .standard { position: relative; }
+    .standard .tag { position: absolute; top: -18px; right: 18px; background: #217346; color: #fff; font-size: 16px;
+                     font-weight: 600; padding: 6px 14px; border-radius: 20px; box-shadow: 0 6px 16px -6px rgba(0,0,0,.4); }
+    .who { font-size: 40px; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; }
+    .why { font-size: 26px; color: var(--ink-2); margin-top: 18px; }
+    .ai-line { margin-top: 30px; padding: 18px 22px; border-radius: 14px; border: 1.5px solid transparent;
+               background-image: linear-gradient(#fff, #fff), linear-gradient(120deg, var(--brand), var(--ai));
+               background-origin: border-box; background-clip: padding-box, border-box; font-size: 26px; }
+    .ai-line .badge { display: inline-block; font-size: 15px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+                      color: #fff; padding: 5px 12px; border-radius: 20px; vertical-align: 3px; margin-left: 6px;
+                      background: linear-gradient(120deg, var(--brand), var(--ai)); }
+    .meta { margin-top: 22px; font-size: 18px; color: var(--muted); }
+
+    /* 2 — demo */
+    .steps { list-style: none; margin: 26px 0 0; padding: 0; }
+    .steps li { display: flex; gap: 16px; align-items: baseline; font-size: 28px; line-height: 1.25; padding: 12px 0; color: var(--muted); transition: color .25s; }
+    .steps li .n { font-family: "Azeret Mono", monospace; font-size: 20px; color: inherit; flex: 0 0 auto; width: 26px; }
+    .steps li.current-fragment, .steps li.is-on { color: var(--ink); }
+    .steps li.current-fragment .n { color: var(--brand); }
+    .steps li small { display: block; font-size: 19px; color: var(--muted); margin-top: 4px; }
+    .reveal .r-stack img.shot { max-height: 560px; width: auto; max-width: 100%; }
+    .reveal .r-stack { align-items: center; }
+
+    /* 3 — control */
+    .card { border: 1px solid var(--line); border-radius: 16px; padding: 24px 26px; background: #fff; }
+    .card h3 { font-size: 30px; font-weight: 600; margin-bottom: 10px; }
+    .card p { font-size: 22px; color: var(--ink-2); }
+    .big { font-size: 46px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+    .term { font-family: "Azeret Mono", monospace; font-size: 17px; line-height: 1.55; background: #0f172a; color: #cbd5e1;
+            border-radius: 12px; padding: 14px 18px; margin-top: 14px; }
+    .term .r { color: #f87171; } .term .g { color: #4ade80; } .term .c { color: #64748b; }
+    .foot-line { margin-top: 22px; font-size: 21px; color: var(--ink-2); }
+
+    /* 4 — learned */
+    .range { margin-top: 26px; }
+    .range .row { display: grid; grid-template-columns: 310px 1fr 110px; gap: 16px; align-items: center; font-size: 20px; margin: 14px 0; }
+    .range .track { position: relative; height: 26px; background: var(--plane); border-radius: 13px; border: 1px solid var(--line); }
+    .range .fill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 13px;
+                   background: repeating-linear-gradient(135deg, #c9d2f7 0 8px, #b4c0f3 8px 16px); }
+    .range .w { font-family: "Azeret Mono", monospace; font-size: 19px; color: var(--ink); text-align: right; }
+    .scale { display: grid; grid-template-columns: 310px 1fr 110px; gap: 16px; font-family: "Azeret Mono", monospace; font-size: 14px; color: var(--muted); }
+    .scale div:nth-child(2) { display: flex; justify-content: space-between; }
+    .lesson { margin-top: 26px; font-size: 28px; line-height: 1.3; }
+    .lesson b { color: var(--brand); }
+
+    /* 5 — next */
+    .next { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 18px; }
+    .next li { display: grid; grid-template-columns: 64px 1fr; gap: 18px; align-items: start; border: 1px solid var(--line);
+               border-radius: 16px; padding: 22px 24px; }
+    .next .n { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--brand-soft);
+               color: var(--brand); font-weight: 700; font-size: 26px; }
+    .next strong { font-size: 30px; font-weight: 600; display: block; }
+    .next span { font-size: 21px; color: var(--ink-2); }
+
+
+    .learned { list-style: none; padding: 0; margin: 16px 0 0; display: flex; gap: 12px; flex-wrap: wrap; }
+    .learned li { border: 1px solid var(--line); background: var(--brand-soft); border-radius: 30px; padding: 9px 18px; font-size: 20px; color: var(--ink); }
+    .learned b { color: var(--brand); }
+    figure img.shot { height: 240px; object-fit: cover; object-position: left top; }
+    .next li { padding: 16px 22px !important; }
+    img.shot.mini { width: 100%; height: 150px; object-fit: cover; object-position: left top; }
+    /* closing */
+    .close { display: flex; flex-direction: column; justify-content: center; height: 100%; }
+    .close h2 { font-size: 72px; }
+    .close .url { font-family: "Azeret Mono", monospace; font-size: 30px; margin-top: 26px; }
+    .close .url a { color: var(--brand); text-decoration: none; border-bottom: 2px solid var(--brand-soft); }
+
+    .reveal .progress { color: var(--brand); height: 4px; }
+    .reveal .slide-number { background: transparent; color: var(--muted); font-family: "Azeret Mono", monospace; font-size: 14px; }
+  </style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+  <!-- 1 ─ For whom, and why -->
+  <section>
+    <div class="kicker"><b>1</b>For whom, and why</div>
+    <div class="standard" style="margin-top:20px">
+      <span class="tag">The industry standard</span>
+      <img class="shot" src="img/rl-data.webp" alt="Respondent-level data in Excel: one row per respondent, question and answer, with a weight, gender, age, city and socioeconomic level" style="width:100%; height:290px; object-fit:cover; object-position:left top">
+      <p class="src">Respondent-level data, as fieldwork delivers it: one row per answer, with a weight. Every top-line and every cross is tabulated from it. (Example file, invented.)</p>
+    </div>
+    <div class="grid g-2" style="margin-top:20px; align-items:start; gap:46px">
+      <div>
+        <p class="who" style="font-size:34px">For market researchers who must turn this into answers for a client.</p>
+        <p class="why" style="font-size:22px; margin-top:12px">Why: tabulating it, then reading it question by question, takes hours.</p>
+      </div>
+      <div>
+        <div class="ai-line fragment" style="margin-top:0">It reads the study for you: by objective, every chart explained. <span class="badge">✦ Powered by AI</span></div>
+        <p class="meta">Free · in the browser · no account · the file never leaves your computer</p>
+      </div>
+    </div>
+    <aside class="notes">
+      This is how a market-research study arrives: respondent-level data. It is the industry standard: one row per answer, with the respondent's weight, gender, age, city and socioeconomic level. Every top-line and every cross is tabulated from it. This file is an invented example.
+      It is for the researcher who has to turn this into answers for a client. Tabulating it and then reading it question by question takes hours.
+      [click] My program automates that reading: it organizes the study by objective and explains every chart, with the Powered by AI analysis.
+    </aside>
+  </section>
+
+  <!-- 2 ─ The demo -->
+  <section>
+    <div class="kicker"><b>2</b>The demo · a real run</div>
+    <div class="grid g-5-7" style="align-items:start">
+      <div>
+        <h2>From the file to the answer.</h2>
+        <ol class="steps">
+          <li class="fragment" data-fragment-index="1"><span class="n">1</span><span>You drop your top-line.<small>Excel or CSV, read in the browser.</small></span></li>
+          <li class="fragment" data-fragment-index="2"><span class="n">2</span><span>It says what it read, and what it skipped.<small>Row 46: % is “n/a”.</small></span></li>
+          <li class="fragment" data-fragment-index="3"><span class="n">3</span><span>Every objective, explained.<small>✦ Powered by AI, every figure checkable.</small></span></li>
+          <li class="fragment" data-fragment-index="4"><span class="n">4</span><span>The report, in one click.</span></li>
+        </ol>
+      </div>
+      <div class="r-stack" style="margin-top:6px">
+        <img class="shot fragment fade-out" data-fragment-index="1" src="img/s0-raw.webp" alt="The top-line file">
+        <img class="shot fragment current-visible" data-fragment-index="1" src="img/s1-drop.webp" alt="Add Market Research Study: drop the file">
+        <img class="shot fragment current-visible" data-fragment-index="2" src="img/s2-report.webp" alt="Read report: 9 variables, 48 rows read, row 46 skipped">
+        <img class="shot fragment current-visible" data-fragment-index="3" src="img/s4-dash.webp" alt="Dashboard: Objective 2 with the Powered by AI analysis panel">
+        <img class="shot fragment" data-fragment-index="4" src="img/s5-report.webp" alt="Standard report, ready to print or download">
+      </div>
+    </div>
+    <aside class="notes">
+      A real run, screens from the program.
+      [click] I drop a top-line on Add Study. Excel or CSV, read in the browser, nothing is uploaded.
+      [click] It tells me what it read and what it skipped, with the row number and the reason. Here row 46 had "n/a" instead of a number.
+      [click] Then the study by objective. Each one opens with the analysis: the standout figure, one finding per chart, what to read with care, what to do next. Click a finding and it jumps to its chart.
+      [click] And the standard report, in one click.
+    </aside>
+  </section>
+
+  <!-- 3 ─ Why it works -->
+  <section>
+    <div class="kicker"><b>3</b>Why it works</div>
+    <h2>No invented numbers. I checked.</h2>
+    <div class="grid" style="grid-template-columns: 5fr 7fr; margin-top:24px; align-items:stretch">
+      <div class="card">
+        <h3>I counted it by hand first</h3>
+        <p><span class="big">59.0%</span> “Social video”, 3.8 points ahead of cable TV. In my log on 11 October, before any test.</p>
+        <div class="term"><span class="c"># one line broken on purpose</span><br>
+          <span class="r">✖ 3 failing</span> claims 19.1%<br>
+          <span class="c"># line restored</span><br>
+          <span class="g">✔ 3 passing</span> 59.0%</div>
+      </div>
+      <div class="card fragment">
+        <h3>A cross comes straight from the rows</h3>
+        <img class="shot" src="img/rl-cross.webp" alt="Cross-tab P4 by gender in Excel; the selected cell shows its SUMIFS formula over the respondent rows" style="width:100%; margin-top:6px">
+        <p style="margin-top:12px; font-size:20px">Women, “At home”: the weights of the women who said it, over the weights of all women. Computed twice, by formula and per respondent: they agree.</p>
+      </div>
+    </div>
+    <aside class="notes">
+      How do I know the numbers are right, and not just what the agent told me?
+      I counted the first one by hand: in P1, Social video leads at 59.0%, 3.8 points ahead of cable TV. I wrote it in my log on 11 October, before any test existed. Then I broke one line on purpose: three tests went red. Restored: green.
+      [click] And a cross never invents a number: it comes straight from the respondent rows. This cell is the weights of the women who said "at home", divided by the weights of all women. In the Excel file you can click it and see the formula. I computed it a second way, respondent by respondent, and both agree.
+    </aside>
+  </section>
+
+  <!-- 4 ─ What I learned -->
+  <section>
+    <div class="kicker"><b>4</b>What I learned</div>
+    <h2>Two things I would not skip again.</h2>
+    <div class="grid" style="grid-template-columns: 1fr 1fr; gap:26px; margin-top:22px; align-items:stretch">
+      <div class="card">
+        <h3>Always test it live, with other people.</h3>
+        <p style="font-size:19px">28 November: what I could not see alone came up as soon as someone else used it.</p>
+        <div class="grid" style="grid-template-columns: 1fr 1fr; gap:12px; margin-top:12px">
+          <figure style="margin:0"><img class="shot mini" src="img/before-import.webp" alt="Before: the first version of the import screen, unstyled"><figcaption class="src" style="margin-top:6px">Before</figcaption></figure>
+          <figure style="margin:0"><img class="shot mini" src="img/s1-drop.webp" alt="After: Add Study first in the menu, numbered steps, a clear drop zone"><figcaption class="src" style="margin-top:6px">After one test</figcaption></figure>
+        </div>
+        <ul class="learned">
+          <li><b>✦ Powered by AI</b>, sharper</li>
+          <li><b>Navigation</b>, one click</li>
+          <li><b>Uploading data</b>, clearer</li>
+        </ul>
+      </div>
+      <div class="card fragment">
+        <h3>A top-line cannot give a cross.</h3>
+        <p style="font-size:19px">4 October: one cell could be anywhere in a 34-point range. My answer: compute every cross live from the respondent rows, in SQL, through an API.</p>
+        <div class="term" style="font-size:15px; margin-top:14px">SELECT genero, respuesta,<br>&nbsp;&nbsp;SUM(peso) / SUM(SUM(peso))<br>&nbsp;&nbsp;&nbsp;&nbsp;OVER (PARTITION BY genero) AS pct<br>FROM respuestas<br>WHERE pregunta = 'P4'<br>GROUP BY genero, respuesta;</div>
+        <p style="font-size:18px; margin-top:12px" class="muted">The same calculation as the Excel formula on slide 3.</p>
+      </div>
+    </div>
+    <aside class="notes">
+      Two things I learned and would not skip again.
+      First: always test it live, with other people. On 28 November I put the first version in front of a user, and what I could not see alone came up as soon as someone else used it. That one test improved the Powered by AI analysis, the navigation and uploading the data. On the left, the import screen before; on the right, after.
+      [click] Second, from 4 October: a top-line cannot give a cross. One cell could be anywhere in a 34-point range. So my answer, which I brought to the professor, is to compute every cross live from the respondent rows, in SQL, through an API. This query is the same calculation as the Excel formula you just saw.
+    </aside>
+  </section>
+
+  <!-- 5 ─ What's next -->
+  <section>
+    <div class="kicker"><b>5</b>What’s next</div>
+    <h2>What’s next, for the product</h2>
+    <ul class="next">
+      <li class="fragment"><span class="n">1</span><div><strong>Connect the database for real.</strong><span>The respondent data through an API, so the crosses from slide 4 run live. Today the database screen is a mock-up.</span></div></li>
+      <li class="fragment"><span class="n">2</span><div><strong>A language model behind the analysis.</strong><span>Today templates write it from the figures, so every number is checkable. That rule stays.</span></div></li>
+      <li class="fragment"><span class="n">3</span><div><strong>Read any format.</strong><span>SPSS, other layouts, PDF top-lines: each tabulation house ships a different one.</span></div></li>
+    </ul>
+    <aside class="notes">
+      Three things next.
+      [click] One: connect the database for real, the respondent data through an API, so the crosses I just showed run live. Today the database screen is a mock-up.
+      [click] Two: a language model behind the analysis. Today templates write it from the figures, which is why every number can be checked. That rule stays.
+      [click] Three: read any format, because every tabulation house ships a different one.
+    </aside>
+  </section>
+
+  <!-- Closing (not one of the five) -->
+  <section>
+    <div class="close">
+      <div class="kicker">Market Research Platform</div>
+      <h2>Your study, read by objective.</h2>
+      <p class="url"><a href="https://luisjimenezjs.github.io/market-research-platform-site/">luisjimenezjs.github.io/market-research-platform-site</a></p>
+      <p class="meta" style="font-size:22px">Try the app from the page · free · no account · all data shown is invented, no one was surveyed</p>
+    </div>
+    <aside class="notes">
+      Everything is on this page: the tour, and the app to try. Thank you.
+    </aside>
+  </section>
+
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280, height: 720, margin: 0.04,
+    hash: true, slideNumber: "c/t", progress: true, center: false,
+    transition: "fade", transitionSpeed: "fast", backgroundTransition: "none",
+    plugins: [RevealNotes]
+  });
+</script>
+</body>
+</html>
